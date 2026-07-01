@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALCORE - Marketplace de Residuos de Aluminio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0066CC 0%, #005BA3 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 2rem;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0066CC 0%, #005BA3 100%);
+            color: white;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #009946;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #007a37;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,153,70,0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #0066CC;
+        }
+
+        .btn-secondary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: #f9f9f9;
+        }
+
+        .features h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #0066CC;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-left: 4px solid #0066CC;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            color: #0066CC;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* Dual Value Proposition */
+        .value-prop {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .value-prop h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #0066CC;
+        }
+
+        .value-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid #009946;
+        }
+
+        .value-card h3 {
+            color: #009946;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .value-card ul {
+            list-style: none;
+            margin: 1rem 0;
+        }
+
+        .value-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .value-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #009946;
+            font-weight: bold;
+        }
+
+        /* How it works */
+        .how-it-works {
+            padding: 4rem 0;
+            background: #f9f9f9;
+        }
+
+        .how-it-works h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: #0066CC;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: #0066CC;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        .step h3 {
+            color: #0066CC;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Validation Section */
+        .validation {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #0066CC 0%, #005BA3 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .validation h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .validation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .validation-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .validation-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .validation-card .number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00ff00;
+        }
+
+        /* Numbers Section */
+        .numbers {
+            padding: 3rem 0;
+            background: white;
+            text-align: center;
+        }
+
+        .number-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .number-item {
+            padding: 1.5rem;
+        }
+
+        .number-item .big-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #009946;
+        }
+
+        .number-item p {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* CTA Section */
+        .final-cta {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #009946 0%, #007a37 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .final-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .value-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .steps {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                display: none;
+            }
+
+            .number-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Sección de Contacto */
+        .contact-section {
+            padding: 4rem 0;
+            background: #f9f9f9;
+        }
+
+        .contact-section h2 {
+            text-align: center;
+            font-size: 2rem;
+            color: #0066CC;
+            margin-bottom: 2rem;
+        }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #0066CC;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: #009946;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #007a37;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">ALCORE</div>
+                <nav>
+                    <a href="#features">Características</a>
+                    <a href="#como-funciona">Cómo funciona</a>
+                    <a href="#contacto">Contacto</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Monetiza tus residuos de aluminio</h1>
+            <p>Conecta con compradores certificados. Sin intermediarios. Sin complicaciones.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-primary">Soy Generador</button>
+                <button class="btn btn-secondary">Soy Comprador</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>¿Por qué ALCORE?</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>⚡ Rápido</h3>
+                    <p>Encuentra compradores en minutos. Vende en días. Sin búsqueda manual.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>✓ Certificado</h3>
+                    <p>Certificación automática DL 1278. Documentación lista para auditoría.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>💰 Rentable</h3>
+                    <p>S/ 5.00/kg sin intermediarios. Margen máximo para ti.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>📊 Transparente</h3>
+                    <p>Dashboard en tiempo real. Ve exactamente cuánto vendes cada mes.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🌍 ESG</h3>
+                    <p>Reportes automáticos para cumplir regulaciones ambientales.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>🔒 Seguro</h3>
+                    <p>Compradores verificados. Transacciones documentadas. Pago garantizado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition -->
+    <section class="value-prop">
+        <div class="container">
+            <h2>Para todos</h2>
+            <div class="value-grid">
+                <div class="value-card">
+                    <h3>👷 Para Generadores</h3>
+                    <p><strong>Convierte residuo en ingresos</strong></p>
+                    <ul>
+                        <li>Vende latas defectuosas, recortes, residuos</li>
+                        <li>Ingresos: S/ 3,000-5,000/año</li>
+                        <li>Certificación automática</li>
+                        <li>Dashboard de ventas</li>
+                        <li>Reportes ESG listos</li>
+                    </ul>
+                </div>
+                <div class="value-card">
+                    <h3>🏭 Para Compradores</h3>
+                    <p><strong>Acceso a proveedores verificados</strong></p>
+                    <ul>
+                        <li>Catálogo centralizado de proveedores</li>
+                        <li>Proveedores verificados con DL 1278</li>
+                        <li>Historial de volumen transparente</li>
+                        <li>Precio competitivo directo</li>
+                        <li>Margen sin intermediarios</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="container">
+            <h2>Cómo funciona</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Registra</h3>
+                    <p>Crea tu cuenta en 2 minutos</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Publica</h3>
+                    <p>Publica tu residuo (kg, tipo)</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Cotiza</h3>
+                    <p>Ve el precio al instante</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Vende</h3>
+                    <p>Conecta y cierra la transacción</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Validation -->
+    <section class="validation">
+        <div class="container">
+            <h2>Ya validado con</h2>
+            <div class="validation-grid">
+                <div class="validation-card">
+                    <h3>Candelaria</h3>
+                    <div class="number">100 kg</div>
+                    <p>Cada 2 meses</p>
+                </div>
+                <div class="validation-card">
+                    <h3>SCRAP CYCLE</h3>
+                    <div class="number">S/ 5.00</div>
+                    <p>Por kilogramo</p>
+                </div>
+                <div class="validation-card">
+                    <h3>Potencial</h3>
+                    <div class="number">S/ 1,450</div>
+                    <p>Ingresos/mes (escalado)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Numbers -->
+    <section class="numbers">
+        <div class="container">
+            <h2>Los números</h2>
+            <div class="number-grid">
+                <div class="number-item">
+                    <div class="big-number">0</div>
+                    <p>Inversión inicial</p>
+                </div>
+                <div class="number-item">
+                    <div class="big-number">100+</div>
+                    <p>Generadores potenciales en Lima</p>
+                </div>
+                <div class="number-item">
+                    <div class="big-number">DL 1278</div>
+                    <p>Certificación automática</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contacto">
+        <div class="container">
+            <h2>¿Interesado?</h2>
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="tipo">Soy:</label>
+                    <select id="tipo" required>
+                        <option value="">-- Selecciona --</option>
+                        <option value="generador">Generador de residuos</option>
+                        <option value="comprador">Comprador</option>
+                        <option value="otro">Otro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono:</label>
+                    <input type="tel" id="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="mensaje">Mensaje:</label>
+                    <textarea id="mensaje" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Enviar solicitud</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2>Comienza hoy</h2>
+            <p>Transforma tus residuos en ingresos. Sin costo. Sin compromiso.</p>
+            <div class="cta-buttons">
+                <button class="btn btn-secondary">Registrarme gratis</button>
+                <button class="btn btn-secondary">Saber más</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 ALCORE - Marketplace de residuos de aluminio</p>
+            <p>Residuos que valen | Ambiente que importa</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu interés! Nos contactaremos pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
